@@ -1,5 +1,5 @@
 import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -115,6 +115,34 @@ const skillGroups = [
   { label: "Vision & Tools", items: ["OpenCV", "YOLOv8", "EasyOCR", "Git", "GitHub", "Tkinter"] },
 ];
 
+const workPrinciples = [
+  {
+    number: "01",
+    title: "Begin with the workflow",
+    description: "Understand the steps and the people behind them before deciding what should change.",
+  },
+  {
+    number: "02",
+    title: "Design for the unexpected",
+    description: "Think ahead about interruptions and exceptions, so the next step stays clear when things do not go to plan.",
+  },
+  {
+    number: "03",
+    title: "Keep the path clear",
+    description: "Make it easy to follow how work moves from its starting point to a useful outcome.",
+  },
+  {
+    number: "04",
+    title: "Build for the people using it",
+    description: "Shape the experience around the team's day-to-day needs, not just what is easiest to code.",
+  },
+  {
+    number: "05",
+    title: "Choose simplicity with purpose",
+    description: "Solve the real problem with a thoughtful approach, without adding complexity for its own sake.",
+  },
+];
+
 const certificates = [
   { title: "Full Stack Web Development", issuer: "TAP Academy", date: "Jan 2024", thumb: certTapThumb.url, file: certTapPdf.url },
   { title: "Python with Django", issuer: "iSoft", date: "Feb 2023", thumb: certIsoftThumb.url, file: certIsoftPdf.url },
@@ -141,6 +169,9 @@ const certificates = [
 const NetworkBackground = lazy(() => import("@/components/NetworkBackground"));
 
 function Index() {
+  const [activeApproach, setActiveApproach] = useState("01");
+  const activePrinciple = workPrinciples.find((principle) => principle.number === activeApproach);
+
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-background/60 text-foreground">
       <ClientOnly>
@@ -153,6 +184,7 @@ function Index() {
           <nav className="hidden items-center gap-7 font-mono text-xs text-muted-foreground md:flex" aria-label="Main navigation">
             <a className="transition-colors hover:text-primary" href="#work">Work</a>
             <a className="transition-colors hover:text-primary" href="#experience">Experience</a>
+            <a className="transition-colors hover:text-primary" href="#approach">Approach</a>
             <a className="transition-colors hover:text-primary" href="#skills">Skills</a>
             <a className="transition-colors hover:text-primary" href="#certificates">Certificates</a>
             <a className="transition-colors hover:text-primary" href="#contact">Contact</a>
@@ -239,6 +271,49 @@ function Index() {
               <ExperienceItem text="Deployed Flask and SQL reporting workflows that cut report generation time by 45% and accelerated daily reporting by 75%." />
               <ExperienceItem text="Optimized large-scale file processing with multithreading, reducing processing time by 80%." />
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="approach" className="border-y border-border bg-card/70 py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 lg:px-8">
+          <SectionHeading title="What I Bring" text="A few principles that shape how I approach every problem." />
+          <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
+            <div className="relative pt-2 sm:pt-8">
+              <div aria-hidden="true" className="absolute inset-x-0 top-3 hidden h-px bg-border sm:block" />
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-2">
+                {workPrinciples.map((principle) => {
+                  const isActive = principle.number === activeApproach;
+
+                  return (
+                    <button
+                      key={principle.number}
+                      type="button"
+                      aria-pressed={isActive}
+                      aria-controls="approach-detail"
+                      onMouseEnter={() => setActiveApproach(principle.number)}
+                      onFocus={() => setActiveApproach(principle.number)}
+                      onClick={() => setActiveApproach(principle.number)}
+                      className={`group relative flex min-h-36 flex-col justify-between border bg-background p-4 text-left transition-all before:absolute before:bottom-full before:left-1/2 before:hidden before:h-8 before:w-px before:bg-border hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mt-4 sm:before:block ${isActive ? "border-primary/70 shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_12%,transparent)]" : "border-border hover:border-primary/50"}`}
+                    >
+                      <span className="font-mono text-xs text-primary">{principle.number}</span>
+                      <span className="font-display text-sm font-semibold leading-snug sm:text-base">{principle.title}</span>
+                      <span className={`h-px w-8 transition-all ${isActive ? "bg-primary" : "bg-border group-hover:w-12 group-hover:bg-primary/60"}`} />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            {activePrinciple && (
+              <article id="approach-detail" aria-live="polite" className="flex min-h-64 flex-col justify-between border border-border bg-background p-7 sm:p-9">
+                <div>
+                  <p className="section-kicker">Working principle / {activePrinciple.number}</p>
+                  <h3 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl">{activePrinciple.title}<span className="text-primary">.</span></h3>
+                  <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">{activePrinciple.description}</p>
+                </div>
+                <p className="mt-8 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">Select a card to explore my approach</p>
+              </article>
+            )}
           </div>
         </div>
       </section>
