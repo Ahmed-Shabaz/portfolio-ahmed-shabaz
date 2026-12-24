@@ -279,33 +279,38 @@ function Index() {
         <div className="mx-auto max-w-7xl px-5 lg:px-8">
           <SectionHeading title="What I Bring" text="A few principles that shape how I approach every problem." />
           <div className="mt-14 grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-stretch">
-            <div className="relative pt-2 sm:pt-8">
-              <div aria-hidden="true" className="absolute inset-x-0 top-3 hidden h-px bg-border sm:block" />
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 sm:gap-2">
+            <div className="approach-rail-wrap">
+              <div aria-hidden="true" className="approach-rail" />
+              <div className="approach-cards">
                 {workPrinciples.map((principle) => {
                   const isActive = principle.number === activeApproach;
 
                   return (
-                    <button
-                      key={principle.number}
-                      type="button"
-                      aria-pressed={isActive}
-                      aria-controls="approach-detail"
-                      onMouseEnter={() => setActiveApproach(principle.number)}
-                      onFocus={() => setActiveApproach(principle.number)}
-                      onClick={() => setActiveApproach(principle.number)}
-                      className={`group relative flex min-h-36 flex-col justify-between border bg-background p-4 text-left transition-all before:absolute before:bottom-full before:left-1/2 before:hidden before:h-8 before:w-px before:bg-border hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:mt-4 sm:before:block ${isActive ? "border-primary/70 shadow-[0_0_24px_color-mix(in_oklab,var(--primary)_12%,transparent)]" : "border-border hover:border-primary/50"}`}
-                    >
-                      <span className="font-mono text-xs text-primary">{principle.number}</span>
-                      <span className="font-display text-sm font-semibold leading-snug sm:text-base">{principle.title}</span>
-                      <span className={`h-px w-8 transition-all ${isActive ? "bg-primary" : "bg-border group-hover:w-12 group-hover:bg-primary/60"}`} />
-                    </button>
+                    <div className="approach-card-wrap" key={principle.number}>
+                      <span aria-hidden="true" className="approach-string" />
+                      <span aria-hidden="true" className="approach-hook" />
+                      <button
+                        type="button"
+                        aria-label={`${principle.number}: ${principle.title}`}
+                        aria-pressed={isActive}
+                        aria-controls="approach-detail"
+                        onMouseEnter={() => setActiveApproach(principle.number)}
+                        onFocus={() => setActiveApproach(principle.number)}
+                        onClick={() => setActiveApproach(principle.number)}
+                        className={`approach-card focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${isActive ? "is-active" : ""}`}
+                      >
+                        <span className="font-mono text-xs text-primary">{principle.number}</span>
+                        <span className="font-display text-sm font-semibold leading-snug sm:text-base">{principle.title}</span>
+                        <span aria-hidden="true" className="approach-card-mark" />
+                      </button>
+                    </div>
                   );
                 })}
               </div>
+              <p className="mt-5 text-center font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Hover or tap a card to explore</p>
             </div>
             {activePrinciple && (
-              <article id="approach-detail" aria-live="polite" className="flex min-h-64 flex-col justify-between border border-border bg-background p-7 sm:p-9">
+              <article id="approach-detail" aria-live="polite" className="flex min-h-64 flex-col justify-between border-t-2 border-t-primary border-x border-b border-border bg-background p-7 sm:p-9">
                 <div>
                   <p className="section-kicker">Working principle / {activePrinciple.number}</p>
                   <h3 className="mt-6 font-display text-3xl font-semibold leading-tight sm:text-4xl">{activePrinciple.title}<span className="text-primary">.</span></h3>

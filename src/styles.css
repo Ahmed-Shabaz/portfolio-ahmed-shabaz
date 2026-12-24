@@ -169,6 +169,118 @@
   letter-spacing: 0.12em;
 }
 
+.approach-rail-wrap {
+  --approach-highlight: var(--primary);
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.approach-rail {
+  position: absolute;
+  inset: 0.35rem 0.25rem auto;
+  height: 0.45rem;
+  border: 1px solid color-mix(in oklab, var(--foreground) 45%, var(--border));
+  border-radius: 999px;
+  background: linear-gradient(180deg, color-mix(in oklab, var(--foreground) 65%, var(--border)), var(--border));
+  box-shadow: 0 0.25rem 0.75rem color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.approach-cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.approach-card-wrap {
+  position: relative;
+  padding-top: 1.6rem;
+}
+
+.approach-card-wrap:nth-child(even) {
+  --approach-highlight: var(--accent);
+}
+
+.approach-string {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 1.45rem;
+  background: var(--border);
+}
+
+.approach-hook {
+  position: absolute;
+  z-index: 1;
+  top: 1.15rem;
+  left: calc(50% - 0.4rem);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid color-mix(in oklab, var(--foreground) 45%, var(--border));
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.approach-card {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 18rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem 0.7rem 1.5rem;
+  border: 1px solid color-mix(in oklab, var(--approach-highlight) 45%, var(--border));
+  background: linear-gradient(155deg, color-mix(in oklab, var(--approach-highlight) 30%, var(--background)), var(--background) 78%);
+  color: var(--foreground);
+  text-align: left;
+  clip-path: polygon(0 0, 100% 0, 100% 94%, 50% 100%, 0 94%);
+  transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+}
+
+.approach-card-wrap:nth-child(even) .approach-card {
+  transform: rotate(0.7deg);
+}
+
+.approach-card:hover,
+.approach-card.is-active {
+  border-color: var(--approach-highlight);
+  background: linear-gradient(155deg, color-mix(in oklab, var(--approach-highlight) 45%, var(--background)), var(--background) 78%);
+  transform: translateY(-0.3rem) rotate(0deg);
+}
+
+.approach-card-mark {
+  width: 1.5rem;
+  height: 2px;
+  background: var(--approach-highlight);
+  box-shadow: 0 0.45rem 0 color-mix(in oklab, var(--approach-highlight) 40%, transparent);
+}
+
+@media (max-width: 639px) {
+  .approach-rail-wrap {
+    padding-top: 0;
+  }
+
+  .approach-rail,
+  .approach-string,
+  .approach-hook {
+    display: none;
+  }
+
+  .approach-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .approach-card-wrap {
+    padding-top: 0;
+  }
+
+  .approach-card {
+    min-height: 12rem;
+    padding: 1rem 0.9rem 1.35rem;
+  }
+}
+
 @keyframes pulse-line {
   0%, 100% { opacity: 0.35; transform: scaleX(0.45); }
   50% { opacity: 1; transform: scaleX(1); }

@@ -18,3 +18,4 @@
 - [x] Remove "2nd Place, State-Level Inter-Collegiate Project Exhibition" line
 - [x] Add 3 new certificates (BITE '21 F1 steering, MIT Mysore design-engineer webinar, NxtWave 4.0 Tech bootcamp); skipped duplicate ETG PDF
 - [x] Publish updated site
+- [x] Restyle “What I Bring” as sample-inspired hanging cards while keeping its content distinct from résumé sections
